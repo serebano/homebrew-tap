@@ -2,15 +2,15 @@
 class Rmx < Formula
   desc "Remixxx command line: loader for the Remixxx suite"
   homepage "https://get.remi.xxx"
-  url "https://get.remi.xxx/cli/core/rmx-core-2.0.0.tar.gz"
-  sha256 "71d3bead4a7e637ef797db6595647fdc207e2bbc49ec6b4e091a6d3b5b44df9f"
-  version "2.0.0"
+  url "https://get.remi.xxx/cli/core/rmx-core-2.2.0.tar.gz"
+  sha256 "bbea6c8803a69492d87bcd4f19b01dfa102f4d7dbec8cf6024dd0fec80c9d329"
+  version "2.2.0"
   license :cannot_represent
   depends_on "node"
 
   def install
     libexec.install Dir["*"]
-    (bin/"rmx").write_env_script libexec/"rmx.cjs", RMX_CHANNEL: "brew"
+    (bin/"rmx").write_env_script libexec/"rmx.cjs", RMX_CHANNEL: "brew", RMX_BREW_PREFIX: HOMEBREW_PREFIX
     bin.install_symlink "rmx" => "remixxx"
     generate_completions_from_executable(bin/"rmx", "completion")
   end
@@ -19,6 +19,10 @@ class Rmx < Formula
     <<~EOS
       rmx keeps its modules and settings in ~/.remixxx/cli.
       brew uninstall rmx leaves that folder; rmx self uninstall --purge removes it.
+
+      If ~/.remixxx/bin/remixxx exists (an older rmx from the Hub or Web App
+      installers, or an install.sh copy), point it at this rmx once:
+        #{opt_bin}/rmx self repair
     EOS
   end
 

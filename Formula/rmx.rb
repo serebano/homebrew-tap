@@ -2,9 +2,9 @@
 class Rmx < Formula
   desc "Remixxx command line: loader for the Remixxx suite"
   homepage "https://get.remi.xxx"
-  url "https://get.remi.xxx/cli/core/rmx-core-2.2.0.tar.gz"
-  sha256 "bbea6c8803a69492d87bcd4f19b01dfa102f4d7dbec8cf6024dd0fec80c9d329"
-  version "2.2.0"
+  url "https://get.remi.xxx/cli/core/rmx-core-2.3.0.tar.gz"
+  sha256 "cb309e1fe8e5e5516279a24c56efaa4ec21176543bf0927b4554879a0663a76f"
+  version "2.3.0"
   license :cannot_represent
   depends_on "node"
 
